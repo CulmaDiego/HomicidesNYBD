@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Análisis espacial de homicidios y estaciones de metro</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+    <link rel="stylesheet" href="style.css">
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Proyecto académico SIG</p>
+        <h1>Análisis espacial de homicidios alrededor de estaciones de metro</h1>
+        <p class="subtitle">Consulta interactiva por estación y radio de influencia</p>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="control-panel" aria-label="Panel de consulta">
+        <section class="query-section">
+          <div class="section-heading">
+            <p class="eyebrow">Consulta espacial</p>
+            <h2>Buscar estación</h2>
+          </div>
+
+          <div class="field-group autocomplete">
+            <label for="station-search">Estación de metro</label>
+            <input
+              id="station-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Ej. Times Sq, Grand, STA..."
+              aria-describedby="station-help"
+            >
+            <p id="station-help" class="helper-text">Escribe mínimo 2 caracteres.</p>
+            <div id="suggestions" class="suggestions" role="listbox" hidden></div>
+          </div>
+
+          <div class="field-group">
+            <label for="radius-input">Radio en metros</label>
+            <input id="radius-input" type="number" min="1" max="5000" step="1" value="500">
+          </div>
+
+          <div class="button-row">
+            <button id="consult-button" class="primary-button" type="button">
+              Consultar homicidios
+            </button>
+            <button id="clear-button" class="secondary-button" type="button">
+              Limpiar consulta
+            </button>
+          </div>
+
+          <div id="loading" class="loading" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            Consultando datos...
+          </div>
+
+          <p id="status-message" class="status-message" role="status"></p>
+        </section>
+
+        <section id="result-card" class="result-card" hidden>
+          <p class="eyebrow">Resultado</p>
+          <h2 id="result-station">Estación seleccionada</h2>
+          <dl class="result-grid">
+            <div>
+              <dt>Total de homicidios</dt>
+              <dd id="result-total">0</dd>
+            </div>
+            <div>
+              <dt>Radio usado</dt>
+              <dd id="result-radius">0 m</dd>
+            </div>
+            <div>
+              <dt>Distrito</dt>
+              <dd id="result-borough">No disponible</dd>
+            </div>
+            <div>
+              <dt>Rutas</dt>
+              <dd id="result-routes">No disponible</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="legend" aria-label="Leyenda del mapa">
+          <h2>Leyenda</h2>
+          <ul>
+            <li><span class="legend-dot station-dot"></span> Estaciones</li>
+            <li><span class="legend-dot homicide-dot"></span> Homicidios</li>
+            <li><span class="legend-dot selected-dot"></span> Estación seleccionada</li>
+            <li><span class="legend-line buffer-line"></span> Radio de consulta</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="map-shell" aria-label="Mapa interactivo">
+        <div id="map"></div>
+      </section>
+    </main>
+  </body>
+</html>
