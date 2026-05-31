@@ -27,9 +27,9 @@ const stationsLayer = L.geoJSON(null, {
   pointToLayer: (_feature, latlng) =>
     L.circleMarker(latlng, {
       radius: 5,
-      color: "#0f4c81",
+      color: "#1b5e20",
       weight: 1.5,
-      fillColor: "#1f78b4",
+      fillColor: "#2e7d32",
       fillOpacity: 0.85,
     }),
   onEachFeature: bindStationPopup,
@@ -40,9 +40,9 @@ const homicidesLayer = L.geoJSON(null, {
   pointToLayer: (_feature, latlng) =>
     L.circleMarker(latlng, {
       radius: 4,
-      color: "#8f1f1a",
+      color: "#bf360c",
       weight: 0.8,
-      fillColor: "#d83a34",
+      fillColor: "#e65100",
       fillOpacity: 0.55,
     }),
   onEachFeature: bindHomicidePopup,
@@ -63,9 +63,9 @@ const nearbyHomicidesLayer = L.geoJSON(null, {
   pointToLayer: (_feature, latlng) =>
     L.circleMarker(latlng, {
       radius: 7,
-      color: "#7d1712",
+      color: "#bf360c",
       weight: 2,
-      fillColor: "#d83a34",
+      fillColor: "#e65100",
       fillOpacity: 0.95,
     }),
   onEachFeature: bindHomicidePopup,
